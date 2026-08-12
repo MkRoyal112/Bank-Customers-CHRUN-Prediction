@@ -20,8 +20,46 @@ In retail banking, keeping an existing customer is way cheaper than acquiring a 
 
 ## Project Structure
 
-```text
 ├── Bank_Customer_Churn_Prediction.py    # Main ML pipeline code
-├── Bank_Customers_Sample_Data.csv      # Customer dataset
-├── README.md                           # Project documentation
-└── .gitignore                          # Excluded files
+├── Bank_Customers_Sample_Data.csv       # Customer dataset
+├── README.md                            # Project documentation
+└── .gitignore                           # Excluded files
+
+---
+
+## How to Run Locally
+
+1. Clone the repository:
+   git clone https://github.com/MkRoyal112/Bank-Customers-CHRUN-Prediction.git
+   cd Bank-Customers-CHRUN-Prediction
+
+2. Install required dependencies:
+   pip install pandas numpy scikit-learn
+
+3. Execute the training pipeline:
+   python Bank_Customer_Churn_Prediction.py
+
+---
+
+## Sample Performance Output
+
+[INFO] Ingestion successful. Records: 31, Features: 13
+[INFO] Preprocessing pipeline executed successfully.
+
+=================== MODEL PERFORMANCE REPORT ===================
+Accuracy Score: 85.71%
+
+Confusion Matrix:
+[[5 1]
+ [0 1]]
+
+Classification Metrics Breakdown:
+              precision    recall  f1-score   support
+           0       1.00      0.83      0.91         6
+           1       0.50      1.00      0.67         1
+=================================================================
+
+---
+
+## Author
+**Mustafa Khan** ([@MkRoyal112](https://github.com/MkRoyal112))
