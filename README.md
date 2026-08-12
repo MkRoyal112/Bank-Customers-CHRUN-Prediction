@@ -1,32 +1,27 @@
-# Bank Customer Churn Prediction Engine
+# Bank Customer Churn Prediction
 
-An enterprise-grade, object-oriented Machine Learning pipeline designed to analyze retail banking customer demographics, execute automated feature engineering, and train predictive ensemble models to forecast customer attrition risk.
+A simple yet structured Machine Learning project that predicts whether a bank customer is likely to leave (churn) based on their demographic and financial profile. 
 
----
-
-## 📊 Overview & Business Value
-Customer churn is a critical metric in retail banking. Retaining existing customers is significantly more cost-effective than acquiring new ones. This predictive engine processes financial and demographic indicators (Credit Score, Balance, Tenure, Geography, Activity status) to flag high-risk customers, allowing banking institutions to take proactive retention measures.
+Built using Python, Pandas, and Scikit-Learn with an Object-Oriented approach so the code stays clean and easy to maintain.
 
 ---
 
-## ⚙️ Architecture & Pipeline Overview
+## What This Project Does
 
-1. **Data Ingestion Module:** Standardized processing of raw banking datasets (`Bank_Customers_Sample_Data.csv`).
-2. **Preprocessing Engine:** Automated drop of non-predictive administrative keys (`CustomerId`, `Surname`), binary encoding for gender, and One-Hot Encoding for geographical nominal variables.
-3. **Feature Scaling & Splitting:** Stratified 80/20 train-test split coupled with standard feature normalization (`StandardScaler`).
-4. **Predictive Modeling:** Ensembled **Random Forest Classifier** configured for robust binary classification.
-5. **Evaluation Engine:** Precision, Recall, Accuracy, and Confusion Matrix generation.
+In retail banking, keeping an existing customer is way cheaper than acquiring a new one. This script takes raw customer data (credit score, balance, age, active status, location) and runs it through a trained **Random Forest Classifier** to spot churn risk early.
+
+### Features
+* **Clean OOP Pipeline:** Code is organized into a single `ChurnPredictionPipeline` class instead of a loose script.
+* **Automated Data Preprocessing:** Automatically drops irrelevant IDs, maps binary categories, and applies One-Hot Encoding on geography.
+* **Feature Scaling:** Uses `StandardScaler` to handle varying numerical ranges (like salary vs. age).
+* **Model Evaluation:** Prints out Accuracy, Confusion Matrix, and Precision/Recall metrics after training.
 
 ---
 
-## 🚀 Installation & Local Setup
+## Project Structure
 
-### Prerequisites
-* Python 3.10+
-* Virtual Environment (Optional but recommended)
-
-### Clone Repository & Install Dependencies
-```bash
-git clone [https://github.com/YOUR_GITHUB_USERNAME/Bank-Customer-Churn-Prediction.git](https://github.com/YOUR_GITHUB_USERNAME/Bank-Customer-Churn-Prediction.git)
-cd Bank-Customer-Churn-Prediction
-pip install pandas numpy scikit-learn
+```text
+├── Bank_Customer_Churn_Prediction.py    # Main ML pipeline code
+├── Bank_Customers_Sample_Data.csv      # Customer dataset
+├── README.md                           # Project documentation
+└── .gitignore                          # Excluded files
