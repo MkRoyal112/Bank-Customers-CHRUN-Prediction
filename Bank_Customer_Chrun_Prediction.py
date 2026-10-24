@@ -49,8 +49,6 @@ class ChurnPredictionPipeline:
         return self.processed_data
 
     def train_and_evaluate(self) -> Dict[str, Any]:
-        """Splits preprocessed data, normalizes numeric feature scales, 
-        trains the Ensemble Random Forest model, and computes evaluation metrics."""
         if self.processed_data.empty:
             raise ValueError("Preprocessed dataset unavailable for training.")
 
@@ -91,7 +89,6 @@ class ChurnPredictionPipeline:
 
 
 def main():
-    """Execution entry point for the Churn Prediction Pipeline."""
     base_directory = os.path.dirname(os.path.abspath(__file__))
     dataset_file = os.path.join(base_directory, "Bank_Customers_Sample_Data.csv")
 
