@@ -1,9 +1,3 @@
-""" Bank Customer Churn Prediction Engine
-Author: Khan Mustafa
-Description: End-to-end machine learning pipeline for analyzing customer demographic data,
-performing feature engineering, and training predictive models to forecast customer attrition 
-risk within retail banking frameworks."""
-
 import os
 from typing import Tuple, Dict, Any
 import pandas as pd
@@ -15,9 +9,6 @@ from sklearn.metrics import classification_report, confusion_matrix, accuracy_sc
 
 
 class ChurnPredictionPipeline:
-    """Production-grade Machine Learning pipeline encapsulating data ingestion,
-    preprocessing, feature encoding, scaling, model training, and performance evaluation."""
-
     def __init__(self, data_path: str):
         self.data_path = data_path
         self.raw_data: pd.DataFrame = pd.DataFrame()
@@ -30,7 +21,6 @@ class ChurnPredictionPipeline:
         )
 
     def load_data(self) -> pd.DataFrame:
-        """Ingests the raw dataset from the specified file path into a pandas DataFrame."""
         if not os.path.exists(self.data_path):
             raise FileNotFoundError(f"Target data file absent at path: '{self.data_path}'")
         
@@ -39,21 +29,18 @@ class ChurnPredictionPipeline:
         return self.raw_data
 
     def preprocess_features(self) -> pd.DataFrame:
-        """Executes feature transformation, removes non-predictive identifiers,and applies structural 
-        binary and one-hot encoding schemes."""
         if self.raw_data.empty:
             raise ValueError("Data pipeline uninitialized. Execute load_data() prior to preprocessing.")
-
-        # Dropping non-predictive administrative identifiers
+            
         dropped_columns = ['CustomerId', 'Surname']
         existing_drops = [col for col in dropped_columns if col in self.raw_data.columns]
         df_cleaned = self.raw_data.drop(columns=existing_drops)
 
-        # Binary encoding for ordinal categorical attributes
+       
         if 'Gender' in df_cleaned.columns:
             df_cleaned['Gender'] = df_cleaned['Gender'].map({'Female': 0, 'Male': 1})
 
-        # One-Hot encoding for nominal geographical attributes
+     
         if 'Geography' in df_cleaned.columns:
             df_cleaned = pd.get_dummies(df_cleaned, columns=['Geography'], drop_first=True)
 
@@ -70,20 +57,20 @@ class ChurnPredictionPipeline:
         X = self.processed_data.drop(columns=['Exited'])
         y = self.processed_data['Exited']
 
-        # Train-Test Split (80% Training, 20% Testing)
+      
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.2, random_state=42, stratify=y
         )
 
-        # Standardizing numerical features
+      
         X_train_scaled = self.scaler.fit_transform(X_train)
         X_test_scaled = self.scaler.transform(X_test)
 
-        # Model Training
+    
         self.model.fit(X_train_scaled, y_train)
         y_pred = self.model.predict(X_test_scaled)
 
-        # Performance Assessment
+   
         acc = accuracy_score(y_test, y_pred)
         cm = confusion_matrix(y_test, y_pred)
         report = classification_report(y_test, y_pred, output_dict=False)
